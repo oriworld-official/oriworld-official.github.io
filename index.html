@@ -7,43 +7,49 @@
 <link rel="icon" type="image/png" href="logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#0b111c;color:#f3e9d2;min-height:100vh;display:flex;flex-direction:column}
-header{background:#111927;border-bottom:1px solid #2b384e;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+body{font-family:Arial,sans-serif;background:#090d14;color:#f3e9d2;min-height:100vh;display:flex;flex-direction:column}
+header{background:#0e1420;border-bottom:1px solid #263144;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;color:#f5b041;font-weight:bold;font-size:20px;letter-spacing:2px;cursor:pointer}
 .brand img{width:36px;height:36px;border-radius:8px;border:1px solid #f5b041}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav-btn{background:#1b2638;border:1px solid #2e3d56;color:#fff;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
-.nav-btn.active{background:#f5b041;color:#0b111c;border-color:#f5b041}
-main{flex:1;max-width:900px;width:100%;margin:0 auto;padding:35px 20px}
-.page{display:none}
-.page.active{display:block}
+.nav-btn{background:#161f30;border:1px solid #2a374d;color:#fff;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px;text-transform:uppercase}
+.nav-btn.active{background:#f5b041;color:#090d14;border-color:#f5b041}
+main{flex:1;max-width:920px;width:100%;margin:0 auto;padding:30px 20px}
+.page{display:none}.page.active{display:block}
 .hero{text-align:center;padding:20px 10px}
 .hero img{width:140px;height:140px;border-radius:20px;border:3px solid #f5b041;margin-bottom:15px}
 .hero h1{font-size:40px;letter-spacing:5px;color:#f5b041;margin-bottom:10px}
 .hero p{max-width:560px;margin:0 auto 25px;color:#b8c6d8;font-size:16px;line-height:1.5}
-.btn{padding:12px 24px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;font-size:15px;margin:5px;display:inline-block;text-decoration:none}
-.btn-gold{background:#f5b041;color:#0b111c}
-.btn-dark{background:#1b2638;color:#fff;border:1px solid #f5b041}
-.btn-google{background:#fff;color:#111;width:100%;margin:8px 0}
-h2.title{font-size:26px;color:#f5b041;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;text-align:center}
+.btn{padding:11px 22px;border-radius:6px;font-weight:bold;cursor:pointer;border:none;font-size:14px;margin:4px;display:inline-block;text-decoration:none;text-transform:uppercase}
+.btn-gold{background:#f5b041;color:#090d14}.btn-dark{background:#161f30;color:#fff;border:1px solid #f5b041}.btn-google{background:#fff;color:#111;width:100%;margin:8px 0}
+h2.title{font-size:24px;color:#f5b041;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:25px}
-.card{background:#111927;border:1px solid #2b384e;border-radius:14px;padding:20px}
-.badge{display:inline-block;background:#f5b041;color:#0b111c;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:12px;margin-bottom:8px}
-.card h3{color:#fff;font-size:20px;margin-bottom:8px}
-.card p{color:#a8b8cc;font-size:15px;line-height:1.5}
-.video-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;border:2px solid #f5b041}
+.card{background:#111826;border:1px solid #263144;border-radius:10px;padding:20px}
+.badge{display:inline-block;background:#f5b041;color:#090d14;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:4px;margin-bottom:8px;text-transform:uppercase}
+.card h3{color:#fff;font-size:19px;margin-bottom:8px}.card p{color:#a8b8cc;font-size:14px;line-height:1.5}
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;border:2px solid #f5b041;background:#000}
 .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.box{background:#111927;border:1px solid #2b384e;border-radius:14px;max-width:440px;margin:0 auto;padding:24px}
-.chat-box{max-width:650px;padding:0;overflow:hidden}
-.field{width:100%;background:#1b2638;border:1px solid #2e3d56;color:#fff;padding:12px;border-radius:8px;margin-bottom:12px;font-size:14px}
-.chat-head{background:#1b2638;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.box{background:#111826;border:1px solid #263144;border-radius:10px;max-width:440px;margin:0 auto;padding:24px}
+.field{width:100%;background:#182236;border:1px solid #2e3d56;color:#fff;padding:11px;border-radius:6px;margin-bottom:12px;font-size:14px}
+.rsc-card{background:#111826;border:1px solid #263144;border-radius:12px;overflow:hidden;max-width:740px;margin:0 auto}
+.rsc-banner{height:150px;background:linear-gradient(120deg,#1c2a44,#f5b041 180%);position:relative}
+.rsc-head{padding:0 24px 20px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:15px;margin-top:-45px;position:relative}
+.rsc-av{width:92px;height:92px;border-radius:12px;background:#182236;border:4px solid #111826;display:flex;align-items:center;justify-content:center;font-size:44px}
+.rsc-info{flex:1;min-width:180px}.rsc-name{font-size:24px;font-weight:bold;color:#fff;display:flex;align-items:center;gap:8px}
+.rsc-tag{background:#f5b041;color:#090d14;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:bold}
+.rsc-sub{color:#8fa3bf;font-size:13px;margin-top:4px}
+.rsc-body{padding:20px 24px;border-top:1px solid #1f293b;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rsc-stat{background:#161f30;padding:14px;border-radius:8px;border-left:3px solid #f5b041}
+.rsc-stat label{display:block;font-size:11px;color:#8fa3bf;text-transform:uppercase;margin-bottom:4px}
+.rsc-edit{padding:20px 24px;background:#0d131f;border-top:1px solid #1f293b}
+.chat-box{max-width:650px;padding:0;overflow:hidden}.chat-head{background:#182236;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
 .chat-msgs{height:240px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{background:#1b2638;padding:10px 14px;border-radius:10px;max-width:85%;align-self:flex-start;border-left:3px solid #f5b041}
+.msg{background:#182236;padding:10px 14px;border-radius:8px;max-width:85%;align-self:flex-start;border-left:3px solid #f5b041}
 .msg.user{background:#233554;align-self:flex-end;border-left:none;border-right:3px solid #5865F2}
-.chat-form{display:flex;gap:8px;padding:12px;background:#0b111c}
-footer{padding:25px 20px;text-align:center;background:#070b12;border-top:1px solid #1b2638}
-.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-.soc{padding:10px 20px;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:bold}
+.chat-form{display:flex;gap:8px;padding:12px;background:#090d14}
+footer{padding:24px 20px;text-align:center;background:#06090f;border-top:1px solid #182236}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.soc{padding:9px 18px;border-radius:6px;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;text-transform:uppercase}
 .yt{background:#cc0000}.ds{background:#5865F2}.wa{background:#1ebe57}.gj{background:#2f7f2f}
 </style>
 </head>
@@ -64,7 +70,7 @@ footer{padding:25px 20px;text-align:center;background:#070b12;border-top:1px sol
       <h1>ORI WORLD</h1>
       <p>Independent game development team creating original worlds, intense chase games, and player-friendly experiences for Roblox and PC.</p>
       <button class="btn btn-gold" onclick="tab('proj')">Projects & Video</button>
-      <button class="btn btn-dark" onclick="tab('auth')">Sign In / Register</button>
+      <button class="btn btn-dark" onclick="tab('auth')">Social Profile</button>
     </div>
   </div>
   <div id="p-proj" class="page">
@@ -74,13 +80,14 @@ footer{padding:25px 20px;text-align:center;background:#070b12;border-top:1px sol
       <div class="card"><span class="badge">PC • Planned</span><h3>Upcoming PC Game</h3><p>An original standalone PC title crafted from scratch by our independent team. Built with fair pricing and zero pay-to-win walls.</p></div>
     </div>
     <h2 class="title">Studio Video</h2>
-    <div class="video-wrap"><iframe src="https://youtu.be/Ha8Zn9zVehM?si=F-Rvk0lB_JzUiGAW" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe src="https://youtu.be/Ha8Zn9zVehM?si=DQPPJlzoajJo2kgt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p style="text-align:center;margin-top:12px"><a href="https://youtu.be/Ha8Zn9zVehM?si=DQPPJlzoajJo2kgt" target="_blank" class="btn btn-dark">Watch directly on YouTube</a></p>
   </div>
   <div id="p-chat" class="page">
     <h2 class="title">Studio Messenger</h2>
     <div class="box chat-box">
       <div class="chat-head"><span><strong># ori-world-lobby</strong></span><a href="https://discord.gg/hw988FRB" target="_blank" style="color:#8ea1e1;font-size:13px">Open Discord</a></div>
-      <div class="chat-msgs" id="msgs"><div class="msg"><strong>Ori World:</strong> Welcome! Sign in via Account to set your nickname or join our Discord below!</div></div>
+      <div class="chat-msgs" id="msgs"><div class="msg"><strong>Ori World:</strong> Welcome! Customize your Rockstar-style profile in Account or join our Discord below!</div></div>
       <div class="chat-form">
         <input type="text" id="nick" class="field" style="width:130px;margin:0" placeholder="Nickname">
         <input type="text" id="txt" class="field" style="flex:1;margin:0" placeholder="Write a message...">
@@ -89,20 +96,43 @@ footer{padding:25px 20px;text-align:center;background:#070b12;border-top:1px sol
     </div>
   </div>
   <div id="p-auth" class="page">
-    <h2 class="title">Ori World Account</h2>
+    <h2 class="title">Ori World Social Club</h2>
     <div class="box" id="f-box">
       <button class="btn btn-google" onclick="gLog()">Continue with Google</button>
-      <p style="text-align:center;color:#8a99ad;margin:10px 0;font-size:13px">OR REGISTER WITH EMAIL</p>
-      <input type="text" id="rn" class="field" placeholder="Nickname">
+      <p style="text-align:center;color:#8a99ad;margin:10px 0;font-size:12px">OR CREATE STUDIO ACCOUNT</p>
+      <input type="text" id="rn" class="field" placeholder="Gamertag / Nickname">
       <input type="email" id="rm" class="field" placeholder="Email">
       <input type="password" id="rp" class="field" placeholder="Password">
       <button class="btn btn-gold" style="width:100%;margin:4px 0" onclick="eLog()">Create Account</button>
     </div>
-    <div class="box" id="u-box" style="display:none;text-align:center">
-      <h3 style="color:#f5b041;margin-bottom:8px">Welcome, <span id="un"></span>!</h3>
-      <p style="color:#a8b8cc;margin-bottom:16px" id="um"></p>
-      <button class="btn btn-gold" onclick="tab('chat')">Open Messenger</button>
-      <button class="btn btn-dark" onclick="out()">Sign Out</button>
+    <div class="rsc-card" id="u-box" style="display:none">
+      <div class="rsc-banner" id="p-ban"></div>
+      <div class="rsc-head">
+        <div class="rsc-av" id="p-av">🎮</div>
+        <div class="rsc-info">
+          <div class="rsc-name"><span id="un"></span> <span class="rsc-tag" id="p-rank">MEMBER</span></div>
+          <div class="rsc-sub" id="um"></div>
+        </div>
+        <button class="btn btn-dark" onclick="out()">Sign Out</button>
+      </div>
+      <div class="rsc-body">
+        <div class="rsc-stat"><label>Status / Bio</label><div id="p-bio">Ready to play!</div></div>
+        <div class="rsc-stat"><label>Favorite Game</label><div id="p-game">Run From Mom</div></div>
+        <div class="rsc-stat"><label>Crew / Role</label><div id="p-crew">ORI WORLD FAN</div></div>
+      </div>
+      <div class="rsc-edit">
+        <p style="font-size:12px;color:#f5b041;font-weight:bold;margin-bottom:10px;text-transform:uppercase">Customize Profile</p>
+        <div class="grid" style="margin-bottom:8px">
+          <select id="ed-av" class="field" style="margin:0"><option value="🎮">Avatar: Gamer</option><option value="🐉">Avatar: Fire Dragon</option><option value="🐧">Avatar: Penguin</option><option value="🏴‍☠️">Avatar: Pirate</option><option value="🚀">Avatar: Rocket</option></select>
+          <select id="ed-ban" class="field" style="margin:0"><option value="linear-gradient(120deg,#1c2a44,#f5b041 180%)">Banner: Ori Gold</option><option value="linear-gradient(120deg,#3d0c02,#ff4500 180%)">Banner: Lava Volcano</option><option value="linear-gradient(120deg,#0f2942,#00d2ff 180%)">Banner: Iceberg</option><option value="linear-gradient(120deg,#1a0b2e,#9d00ff 180%)">Banner: Neon Night</option></select>
+        </div>
+        <div class="grid" style="margin-bottom:8px">
+          <input type="text" id="ed-game" class="field" style="margin:0" placeholder="Favorite Game">
+          <input type="text" id="ed-crew" class="field" style="margin:0" placeholder="Crew / Tag (e.g. FOUNDER)">
+        </div>
+        <input type="text" id="ed-bio" class="field" placeholder="Your status / bio...">
+        <button class="btn btn-gold" onclick="saveProf()">Save Profile Changes</button>
+      </div>
     </div>
   </div>
 </main>
@@ -116,27 +146,14 @@ footer{padding:25px 20px;text-align:center;background:#070b12;border-top:1px sol
   <div style="font-size:13px;color:#6c7a89">&copy; 2026 ORI WORLD. ALL RIGHTS RESERVED.</div>
 </footer>
 <script>
-function tab(x){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));
-  document.getElementById('p-'+x).classList.add('active');
-  document.getElementById('b-'+x).classList.add('active');
-}
-function save(n,m){localStorage.setItem('ow',JSON.stringify({n:n,m:m}));load();}
-function eLog(){var n=document.getElementById('rn').value.trim(),m=document.getElementById('rm').value.trim();if(n&&m)save(n,m);}
-function gLog(){var m=prompt('Enter Gmail:');if(m)save(m.split('@')[0],m);}
-function out(){localStorage.removeItem('ow');load();}
-function load(){
-  var d=localStorage.getItem('ow');
-  if(d){var u=JSON.parse(d);document.getElementById('f-box').style.display='none';document.getElementById('u-box').style.display='block';document.getElementById('un').textContent=u.n;document.getElementById('um').textContent=u.m;document.getElementById('nick').value=u.n;document.getElementById('b-auth').textContent=u.n;}
-  else{document.getElementById('f-box').style.display='block';document.getElementById('u-box').style.display='none';document.getElementById('b-auth').textContent='Account';}
-}
-function send(){
-  var n=document.getElementById('nick').value.trim()||'Guest',t=document.getElementById('txt').value.trim();
-  if(!t)return;
-  var div=document.createElement('div');div.className='msg user';div.textContent=n+': '+t;
-  document.getElementById('msgs').appendChild(div);document.getElementById('txt').value='';
-}
+function tab(x){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));document.getElementById('p-'+x).classList.add('active');document.getElementById('b-'+x).classList.add('active');}
+function save(u){localStorage.setItem('ow_rsc',JSON.stringify(u));load();}
+function eLog(){var n=document.getElementById('rn').value.trim(),m=document.getElementById('rm').value.trim();if(n&&m)save({n:n,m:m,av:'🎮',ban:'linear-gradient(120deg,#1c2a44,#f5b041 180%)',bio:'Exploring Ori World!',game:'Run From Mom',crew:'ORI CREW'});}
+function gLog(){var m=prompt('Enter Gmail:');if(m)save({n:m.split('@')[0],m:m,av:'🎮',ban:'linear-gradient(120deg,#1c2a44,#f5b041 180%)',bio:'Exploring Ori World!',game:'Run From Mom',crew:'ORI CREW'});}
+function saveProf(){var u=JSON.parse(localStorage.getItem('ow_rsc'));if(!u)return;u.av=document.getElementById('ed-av').value;u.ban=document.getElementById('ed-ban').value;u.game=document.getElementById('ed-game').value.trim()||u.game;u.crew=document.getElementById('ed-crew').value.trim()||u.crew;u.bio=document.getElementById('ed-bio').value.trim()||u.bio;save(u);}
+function out(){localStorage.removeItem('ow_rsc');load();}
+function load(){var d=localStorage.getItem('ow_rsc');if(d){var u=JSON.parse(d);document.getElementById('f-box').style.display='none';document.getElementById('u-box').style.display='block';document.getElementById('un').textContent=u.n;document.getElementById('um').textContent=u.m;document.getElementById('p-av').textContent=u.av;document.getElementById('p-ban').style.background=u.ban;document.getElementById('p-bio').textContent=u.bio;document.getElementById('p-game').textContent=u.game;document.getElementById('p-crew').textContent=u.crew;document.getElementById('nick').value=u.n;document.getElementById('b-auth').textContent=u.n;}else{document.getElementById('f-box').style.display='block';document.getElementById('u-box').style.display='none';document.getElementById('b-auth').textContent='Account';}}
+function send(){var n=document.getElementById('nick').value.trim()||'Guest',t=document.getElementById('txt').value.trim();if(!t)return;var div=document.createElement('div');div.className='msg user';div.textContent=n+': '+t;document.getElementById('msgs').appendChild(div);document.getElementById('txt').value='';}
 load();
 </script>
 </body>
