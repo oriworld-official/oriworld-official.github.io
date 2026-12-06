@@ -146,15 +146,42 @@ footer{padding:24px 20px;text-align:center;background:#06090f;border-top:1px sol
   <div style="font-size:13px;color:#6c7a89">&copy; 2026 ORI WORLD. ALL RIGHTS RESERVED.</div>
 </footer>
 <script>
+const ADMIN_EMAIL = "oriworld.official.game@gmail.com";
+
 function tab(x){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));document.getElementById('p-'+x).classList.add('active');document.getElementById('b-'+x).classList.add('active');}
 function save(u){localStorage.setItem('ow_rsc',JSON.stringify(u));load();}
-function eLog(){var n=document.getElementById('rn').value.trim(),m=document.getElementById('rm').value.trim();if(n&&m)save({n:n,m:m,av:'🎮',ban:'linear-gradient(120deg,#1c2a44,#f5b041 180%)',bio:'Exploring Ori World!',game:'Run From Mom',crew:'ORI CREW'});}
-function gLog(){var m=prompt('Enter Gmail:');if(m)save({n:m.split('@')[0],m:m,av:'🎮',ban:'linear-gradient(120deg,#1c2a44,#f5b041 180%)',bio:'Exploring Ori World!',game:'Run From Mom',crew:'ORI CREW'});}
+function eLog(){var n=document.getElementById('rn').value.trim(),m=document.getElementById('rm').value.trim();if(n&&m)save({n:n,m:m,av:'👑',ban:'linear-gradient(120deg,#1c2a44,#f5b041 180%)',bio:'Founder of Ori World Studio',game:'Run From Mom',crew:'ORI WORLD'});}
+function gLog(){var m=prompt('Enter Gmail:');if(m)save({n:m.split('@')[0],m:m,av:'👑',ban:'linear-gradient(120deg,#1c2a44,#f5b041 180%)',bio:'Founder of Ori World Studio',game:'Run From Mom',crew:'ORI WORLD'});}
 function saveProf(){var u=JSON.parse(localStorage.getItem('ow_rsc'));if(!u)return;u.av=document.getElementById('ed-av').value;u.ban=document.getElementById('ed-ban').value;u.game=document.getElementById('ed-game').value.trim()||u.game;u.crew=document.getElementById('ed-crew').value.trim()||u.crew;u.bio=document.getElementById('ed-bio').value.trim()||u.bio;save(u);}
 function out(){localStorage.removeItem('ow_rsc');load();}
-function load(){var d=localStorage.getItem('ow_rsc');if(d){var u=JSON.parse(d);document.getElementById('f-box').style.display='none';document.getElementById('u-box').style.display='block';document.getElementById('un').textContent=u.n;document.getElementById('um').textContent=u.m;document.getElementById('p-av').textContent=u.av;document.getElementById('p-ban').style.background=u.ban;document.getElementById('p-bio').textContent=u.bio;document.getElementById('p-game').textContent=u.game;document.getElementById('p-crew').textContent=u.crew;document.getElementById('nick').value=u.n;document.getElementById('b-auth').textContent=u.n;}else{document.getElementById('f-box').style.display='block';document.getElementById('u-box').style.display='none';document.getElementById('b-auth').textContent='Account';}}
+function load(){
+  var d=localStorage.getItem('ow_rsc');
+  if(d){
+    var u=JSON.parse(d);
+    var isAdmin = (u.m.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    document.getElementById('f-box').style.display='none';
+    document.getElementById('u-box').style.display='block';
+    document.getElementById('un').textContent=u.n;
+    document.getElementById('um').textContent=u.m;
+    document.getElementById('p-av').textContent=u.av;
+    document.getElementById('p-ban').style.background=u.ban;
+    document.getElementById('p-bio').textContent=u.bio;
+    document.getElementById('p-game').textContent=u.game;
+    document.getElementById('p-crew').textContent=isAdmin ? 'FOUNDER & CEO' : u.crew;
+    document.getElementById('p-rank').textContent=isAdmin ? '👑 FOUNDER • ADMIN' : 'MEMBER';
+    document.getElementById('p-rank').style.background=isAdmin ? '#ff3b30' : '#f5b041';
+    document.getElementById('p-rank').style.color=isAdmin ? '#fff' : '#090d14';
+    document.getElementById('nick').value=isAdmin ? '👑 ' + u.n + ' [ADMIN]' : u.n;
+    document.getElementById('b-auth').textContent=isAdmin ? '👑 ' + u.n : u.n;
+  } else {
+    document.getElementById('f-box').style.display='block';
+    document.getElementById('u-box').style.display='none';
+    document.getElementById('b-auth').textContent='Account';
+  }
+}
 function send(){var n=document.getElementById('nick').value.trim()||'Guest',t=document.getElementById('txt').value.trim();if(!t)return;var div=document.createElement('div');div.className='msg user';div.textContent=n+': '+t;document.getElementById('msgs').appendChild(div);document.getElementById('txt').value='';}
 load();
 </script>
+
 </body>
 </html>
