@@ -3,183 +3,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORI WORLD — Independent Game Studio</title>
+    <title>ORI WORLD — Game Development Studio</title>
     <link rel="icon" type="image/png" href="logo.png">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at top, #1b2f45 0%, #0b131e 60%, #070b12 100%);
+            background-color: #090e17;
             color: #f3e9d2;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            text-align: center;
+            line-height: 1.6;
         }
-        main {
-            flex: 1;
+        /* Верхняя панель навигации (как на настоящих игровых сайтах) */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 14, 23, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(245, 176, 65, 0.2);
+            padding: 14px 30px;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            padding: 40px 20px;
         }
-        .card {
-            background: rgba(18, 26, 38, 0.88);
-            border: 1px solid rgba(245, 176, 65, 0.3);
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #f5b041;
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+        }
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid #f5b041;
+        }
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+        nav a {
+            color: #dfd3be;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #f5b041;
+        }
+
+        /* Главный экран (Hero Section) */
+        .hero {
+            background: radial-gradient(circle at center, #1b2f45 0%, #090e17 75%);
+            padding: 80px 20px 70px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hero-logo {
+            width: 160px;
+            height: 160px;
             border-radius: 24px;
-            padding: 42px 35px;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(10px);
-        }
-        .logo {
-            width: 180px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 22px;
             border: 3px solid #f5b041;
-            margin-bottom: 18px;
-            box-shadow: 0 0 25px rgba(245, 176, 65, 0.25);
-            transition: transform 0.3s ease;
+            box-shadow: 0 0 35px rgba(245, 176, 65, 0.3);
+            margin-bottom: 20px;
         }
-        .logo:hover {
-            transform: scale(1.04);
-        }
-        h1 {
-            font-size: 2.8rem;
-            letter-spacing: 6px;
-            margin-bottom: 8px;
+        .hero h1 {
+            font-size: 3.2rem;
+            letter-spacing: 7px;
+            margin-bottom: 12px;
             background: linear-gradient(90deg, #f5b041, #ffe082, #f5b041);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .subtitle {
-            font-size: 1.05rem;
-            color: #a8b8cc;
-            letter-spacing: 1px;
-            margin-bottom: 28px;
-        }
-        .section-box {
-            background: rgba(10, 16, 26, 0.75);
-            border: 1px solid rgba(223, 211, 190, 0.18);
-            border-radius: 18px;
-            padding: 24px;
-            text-align: left;
-        }
-        .section-box h2 {
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto 30px;
             font-size: 1.15rem;
+            color: #b8c6d8;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #f5b041;
+            color: #0b131e;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn-primary:hover {
+            background: #ffc45e;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: rgba(88, 101, 242, 0.9);
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+        }
+
+        /* Общие контейнеры для секций */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 65px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
             color: #f5b041;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 16px;
+            margin-bottom: 40px;
+        }
+
+        /* Секция: Наши игры и проекты */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .game-card {
+            background: #111927;
+            border: 1px solid rgba(245, 176, 65, 0.25);
+            border-radius: 18px;
+            padding: 26px;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #f5b041;
+        }
+        .status-badge {
+            display: inline-block;
+            background: rgba(245, 176, 65, 0.15);
+            color: #f5b041;
+            border: 1px solid #f5b041;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .game-card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .game-card p {
+            color: #a8b8cc;
+            font-size: 0.96rem;
+        }
+
+        /* Секция: Видео с канала */
+        .video-section {
+            background: #0d1420;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .video-box {
+            max-width: 760px;
+            margin: 0 auto;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(245, 176, 65, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        /* Секция: Чем занимается студия */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .feature-item {
+            background: #111927;
+            border: 1px solid rgba(223, 211, 190, 0.12);
+            border-radius: 16px;
+            padding: 24px;
             text-align: center;
         }
-        .about-list {
-            list-style: none;
-            color: #e6dcc8;
-            font-size: 0.98rem;
-            line-height: 1.65;
-        }
-        .about-list li {
+        .feature-icon {
+            font-size: 2.2rem;
             margin-bottom: 12px;
-            padding-left: 24px;
-            position: relative;
         }
-        .about-list li:last-child {
-            margin-bottom: 0;
-        }
-        .about-list li::before {
-            content: "✦";
+        .feature-item h3 {
             color: #f5b041;
-            position: absolute;
-            left: 0;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
         }
+        .feature-item p {
+            color: #b8c6d8;
+            font-size: 0.94rem;
+        }
+
+        /* Подвал со значками */
         footer {
-            padding: 28px 20px;
-            font-size: 0.85rem;
-            color: #7f8fa6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px 20px;
+            text-align: center;
+            background: #060a10;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .footer-title {
+            font-size: 1.1rem;
+            color: #dfd3be;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
         .social-icons {
             display: flex;
             gap: 18px;
-            align-items: center;
-            flex-wrap: wrap;
             justify-content: center;
+            margin-bottom: 22px;
         }
         .social-link {
             color: #dfd3be;
-            transition: transform 0.2s, color 0.2s, background 0.2s, border-color 0.2s;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(223, 211, 190, 0.2);
+            transition: transform 0.2s, color 0.2s, border-color 0.2s;
         }
         .social-link:hover {
             transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.15);
         }
         .social-link.yt:hover { color: #FF0000; border-color: #FF0000; }
         .social-link.ds:hover { color: #5865F2; border-color: #5865F2; }
         .social-link.wa:hover { color: #25D366; border-color: #25D366; }
         .social-link.gj:hover { color: #CCFF00; border-color: #CCFF00; }
+        .copyright {
+            font-size: 0.85rem;
+            color: #6c7a89;
+        }
     </style>
 </head>
 <body>
-    <main>
-        <div class="card">
-            <img src="logo.png" alt="Ori World" class="logo">
-            <h1>ORI WORLD</h1>
-            <p class="subtitle">Independent Game Development Studio</p>
 
-            <div class="section-box">
-                <h2>What We Do</h2>
-                <ul class="about-list">
-                    <li><strong>Original Games:</strong> We build fun, fast-paced, and player-focused titles for Roblox and PC.</li>
-                    <li><strong>Custom 3D Worlds:</strong> From retro-styled adventures to detailed bosses and unique biomes.</li>
-                    <li><strong>Player-First Philosophy:</strong> Fair gameplay without pay-to-win walls, shaped together with our community.</li>
-                </ul>
+    <!-- Верхнее меню сайта -->
+    <header>
+        <a href="#home" class="nav-brand">
+            <img src="logo.png" alt="Logo">
+            ORI WORLD
+        </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#games">Projects</a>
+            <a href="#video">Media</a>
+            <a href="#about">About</a>
+            <a href="#social">Community</a>
+        </nav>
+    </header>
+
+    <!-- Главный баннер -->
+    <section id="home" class="hero">
+        <img src="logo.png" alt="Ori World" class="hero-logo">
+        <h1>ORI WORLD</h1>
+        <p>Independent game development team crafting original adventures, unique 3D worlds, and fun multiplayer experiences for Roblox and PC.</p>
+        <div class="hero-btns">
+            <a href="#games" class="btn-primary">EXPLORE PROJECTS</a>
+            <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-secondary">JOIN DISCORD</a>
+        </div>
+    </section>
+
+    <!-- Секция: Наши проекты -->
+    <section id="games" class="container">
+        <h2 class="section-title">Our Projects</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <span class="status-badge">In Development • Roblox</span>
+                <h3>Run From Mom</h3>
+                <p>A fast-paced chase adventure across 7 distinct biomes — from peaceful farms to icy peaks and a blazing lava volcano. Upgrade your speed and stamina to outrun fierce animal bosses!</p>
             </div>
-        </div>
-    </main>
-
-    <footer>
-        <div class="social-icons">
-            <!-- YouTube -->
-            <a href="https://www.youtube.com/@ori_world_admin" target="_blank" rel="noopener noreferrer" class="social-link yt" title="YouTube">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-            </a>
-            <!-- Discord -->
-            <a href="https://discord.gg/hw988FRB" target="_blank" rel="noopener noreferrer" class="social-link ds" title="Discord">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                </svg>
-            </a>
-            <!-- WhatsApp -->
-            <a href="https://whatsapp.com/channel/0029VbETLoj3AzNNNDeK9h3g" target="_blank" rel="noopener noreferrer" class="social-link wa" title="WhatsApp">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-                </svg>
-            </a>
-            <!-- Game Jolt -->
-            <a href="https://gamejolt.com/@ori_world" target="_blank" rel="noopener noreferrer" class="social-link gj" title="Game Jolt">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-                </svg>
-            </a>
-        </div>
-        <div>&copy; 2026 ORI WORLD. ALL RIGHTS RESERVED.</div>
-    </footer>
-</body>
-</html>
+            <div class="game-card">
+                <span class="status-badge">Future Release • PC</span>
+                <h3>Upcoming PC Title</h3>
