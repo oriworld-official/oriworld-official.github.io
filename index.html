@@ -11,10 +11,11 @@ body{font-family:'Segoe UI',sans-serif;background:#080d15;color:#f3e9d2;min-heig
 header{background:#0b121d;border-bottom:1px solid rgba(245,176,65,.25);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;color:#f5b041;font-weight:800;font-size:1.25rem;letter-spacing:3px;cursor:pointer}
 .brand img{width:36px;height:36px;border-radius:8px;border:1px solid #f5b041}
-nav{display:flex;gap:8px;flex-wrap:wrap}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .nav-btn{background:transparent;border:none;color:#dfd3be;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem}
+.nav-btn:hover{color:#f5b041;background:rgba(245,176,65,.1)}
 .nav-btn.active{background:#f5b041;color:#080d15;font-weight:800}
-main{flex:1;max-width:900px;width:100%;margin:0 auto;padding:36px 20px}
+main{flex:1;max-width:920px;width:100%;margin:0 auto;padding:36px 20px}
 .page{display:none}
 .page.active{display:block}
 .hero{text-align:center;padding:20px 10px}
@@ -24,15 +25,18 @@ main{flex:1;max-width:900px;width:100%;margin:0 auto;padding:36px 20px}
 .btn{padding:12px 24px;border-radius:10px;font-weight:800;cursor:pointer;border:none;font-size:.95rem;margin:4px}
 .btn-gold{background:#f5b041;color:#080d15}
 .btn-dark{background:#162234;color:#f3e9d2;border:1px solid rgba(245,176,65,.4)}
+.btn-google{background:#fff;color:#111;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
 h2.title{font-size:1.7rem;color:#f5b041;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:24px}
-.card{background:#101826;border:1px solid rgba(245,176,65,.22);border-radius:16px;padding:20px}
+.card{background:#101826;border:1px solid rgba(245,176,65,.22);border-radius:16px;padding:22px}
 .badge{display:inline-block;background:rgba(245,176,65,.15);color:#f5b041;border:1px solid #f5b041;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px}
 .card h3{color:#fff;font-size:1.2rem;margin-bottom:6px}
 .card p{color:#a8b8cc;font-size:.95rem;line-height:1.5}
 .video-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:16px;overflow:hidden;border:2px solid rgba(245,176,65,.3)}
 .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.chat-box{background:#101826;border:1px solid rgba(245,176,65,.3);border-radius:16px;overflow:hidden;max-width:650px;margin:0 auto}
+.auth-box,.chat-box{background:#101826;border:1px solid rgba(245,176,65,.3);border-radius:16px;max-width:440px;margin:0 auto;padding:24px}
+.chat-box{max-width:650px;padding:0;overflow:hidden}
+.field{width:100%;background:#162234;border:1px solid rgba(223,211,190,.2);color:#fff;padding:12px;border-radius:8px;margin-bottom:12px;outline:none}
 .chat-head{background:#162234;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
 .chat-msgs{height:280px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{background:#182436;padding:10px 14px;border-radius:12px;max-width:85%;align-self:flex-start;border-left:3px solid #f5b041}
@@ -40,10 +44,9 @@ h2.title{font-size:1.7rem;color:#f5b041;letter-spacing:3px;text-transform:upperc
 .msg-auth{font-size:.8rem;font-weight:700;color:#f5b041;margin-bottom:4px}
 .msg.user .msg-auth{color:#8ea1e1;text-align:right}
 .chat-form{display:flex;gap:8px;padding:12px;background:#0c131f;flex-wrap:wrap}
-.chat-form input{background:#162234;border:1px solid rgba(223,211,190,.2);color:#fff;padding:10px;border-radius:8px;outline:none}
 footer{padding:24px 20px;text-align:center;background:#05080e;border-top:1px solid rgba(255,255,255,.06)}
 .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-.soc{color:#dfd3be;padding:8px 16px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(223,211,190,.2);text-decoration:none;font-size:.85rem;font-weight:700}
+.soc{color:#dfd3be;padding:9px 18px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(223,211,190,.2);text-decoration:none;font-size:.88rem;font-weight:700}
 .soc:hover{border-color:#f5b041;color:#f5b041}
 </style>
 </head>
@@ -52,9 +55,9 @@ footer{padding:24px 20px;text-align:center;background:#05080e;border-top:1px sol
   <div class="brand" onclick="openPage('home')"><img src="logo.png" alt="Logo">ORI WORLD</div>
   <nav>
     <button class="nav-btn active" id="btn-home" onclick="openPage('home')">Home</button>
-    <button class="nav-btn" id="btn-projects" onclick="openPage('projects')">Projects</button>
-    <button class="nav-btn" id="btn-about" onclick="openPage('about')">About Studio</button>
+    <button class="nav-btn" id="btn-projects" onclick="openPage('projects')">Projects & Video</button>
     <button class="nav-btn" id="btn-chat" onclick="openPage('chat')">Messenger</button>
+    <button class="nav-btn" id="btn-auth" onclick="openPage('auth')">Account</button>
   </nav>
 </header>
 <main>
@@ -63,8 +66,8 @@ footer{padding:24px 20px;text-align:center;background:#05080e;border-top:1px sol
       <img src="logo.png" alt="Ori World">
       <h1>ORI WORLD</h1>
       <p>Independent game development team creating original worlds, intense chase games, and player-friendly experiences for Roblox and PC.</p>
-      <button class="btn btn-gold" onclick="openPage('projects')">OUR GAMES</button>
-      <button class="btn btn-dark" onclick="openPage('chat')">OPEN STUDIO CHAT</button>
+      <button class="btn btn-gold" onclick="openPage('projects')">WATCH VIDEO & GAMES</button>
+      <button class="btn btn-dark" onclick="openPage('auth')">SIGN IN / REGISTER</button>
     </div>
   </div>
   <div id="page-projects" class="page">
@@ -73,36 +76,45 @@ footer{padding:24px 20px;text-align:center;background:#05080e;border-top:1px sol
       <div class="card"><span class="badge">In Development • Roblox</span><h3>Run From Mom</h3><p>Survive thrilling chases across 7 unique biomes — from peaceful farms to icy mountains and a lava volcano. Upgrade speed and stamina to outrun massive bosses!</p></div>
       <div class="card"><span class="badge">Planned • PC</span><h3>Upcoming PC Game</h3><p>An original standalone PC title crafted from scratch by our independent team. Built with fair pricing and zero pay-to-win walls.</p></div>
     </div>
-    <h2 class="title">Latest Video</h2>
+    <h2 class="title">Studio Video</h2>
     <div class="video-wrap"><iframe src="https://youtube.com" allowfullscreen></iframe></div>
-  </div>
-  <div id="page-about" class="page">
-    <h2 class="title">About Ori World</h2>
-    <div class="grid">
-      <div class="card"><h3>Independent Team</h3><p>We are an independent studio building games driven by passion and creativity, not corporate templates.</p></div>
-      <div class="card"><h3>Built From Scratch</h3><p>Every map, character, and boss is crafted specifically for our worlds — from retro Roblox styles to detailed 3D models.</p></div>
-      <div class="card"><h3>Community First</h3><p>Players help shape our updates. Share your ideas in our messenger or join our official Discord server.</p></div>
-    </div>
   </div>
   <div id="page-chat" class="page">
     <h2 class="title">Studio Messenger</h2>
     <div class="chat-box">
-      <div class="chat-head"><span><strong># ori-world-lobby</strong> • Community Chat</span><a href="https://discord.gg" target="_blank" style="color:#8ea1e1;font-size:.85rem;text-decoration:none">Live Discord ↗</a></div>
-      <div class="chat-msgs" id="chat-msgs"><div class="msg"><div class="msg-auth">👑 Ori World (Founder)</div><div>Welcome to the official Ori World web messenger! Leave a message or join our Discord server below!</div></div></div>
+      <div class="chat-head"><span><strong># ori-world-lobby</strong></span><a href="https://discord.gg/hw988FRB" target="_blank" rel="noopener noreferrer" style="color:#8ea1e1;font-size:.85rem;text-decoration:none">Join Live Discord ↗</a></div>
+      <div class="chat-msgs" id="chat-msgs"><div class="msg"><div class="msg-auth">Ori World (Founder)</div><div>Welcome to Ori World! Sign in via Account to set your nickname or join our Discord server below!</div></div></div>
       <div class="chat-form">
-        <input type="text" id="nick" style="width:130px" placeholder="Your Nickname">
-        <input type="text" id="txt" style="flex:1" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMsg()">
-        <button class="btn btn-gold" onclick="sendMsg()">Send</button>
+        <input type="text" id="nick" class="field" style="width:140px;margin:0" placeholder="Nickname">
+        <input type="text" id="txt" class="field" style="flex:1;margin:0" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="btn btn-gold" style="margin:0" onclick="sendMsg()">Send</button>
       </div>
+    </div>
+  </div>
+  <div id="page-auth" class="page">
+    <h2 class="title">Ori World Account</h2>
+    <div class="auth-box" id="auth-form-box">
+      <button class="btn btn-google" onclick="googleLogin()"><b>G</b> Continue with Google</button>
+      <div style="text-align:center;color:#8a99ad;margin:12px 0;font-size:.85rem">— OR REGISTER WITH EMAIL —</div>
+      <input type="text" id="reg-name" class="field" placeholder="Username / Nickname">
+      <input type="email" id="reg-email" class="field" placeholder="Email Address">
+      <input type="password" id="reg-pass" class="field" placeholder="Password">
+      <button class="btn btn-gold" style="width:100%;margin:4px 0" onclick="emailLogin()">Create Account / Sign In</button>
+    </div>
+    <div class="auth-box" id="profile-box" style="display:none;text-align:center">
+      <h3 style="color:#f5b041;margin-bottom:8px">Welcome, <span id="user-display"></span>!</h3>
+      <p style="color:#a8b8cc;margin-bottom:18px;font-size:.92rem" id="user-email-display"></p>
+      <button class="btn btn-gold" onclick="openPage('chat')">Go to Messenger</button>
+      <button class="btn btn-dark" onclick="logout()">Sign Out</button>
     </div>
   </div>
 </main>
 <footer>
   <div class="socials">
-    <a href="https://youtu.be" target="_blank" class="soc">▶ YouTube</a>
-    <a href="https://discord.gg" target="_blank" class="soc">💬 Discord</a>
-    <a href="https://whatsapp.com" target="_blank" class="soc">📱 WhatsApp</a>
-    <a href="https://gamejolt.com" target="_blank" class="soc">🎮 Game Jolt</a>
+    <a href="https://www.youtube.com/@ori_world_admin" target="_blank" rel="noopener noreferrer" class="soc">YouTube</a>
+    <a href="https://discord.gg/hw988FRB" target="_blank" rel="noopener noreferrer" class="soc">Discord</a>
+    <a href="https://whatsapp.com/channel/0029VbETLoj3AzNNNDeK9h3g" target="_blank" rel="noopener noreferrer" class="soc">WhatsApp</a>
+    <a href="https://gamejolt.com/@ori_world" target="_blank" rel="noopener noreferrer" class="soc">Game Jolt</a>
   </div>
   <div style="font-size:.82rem;color:#6c7a89">&copy; 2026 ORI WORLD. ALL RIGHTS RESERVED.</div>
 </footer>
@@ -113,19 +125,54 @@ function openPage(id){
   document.getElementById('page-'+id).classList.add('active');
   document.getElementById('btn-'+id).classList.add('active');
 }
-function sendMsg(){
-  const nick=document.getElementById('nick').value.trim()||'Guest';
-  const inp=document.getElementById('txt');
-  const text=inp.value.trim();
-  if(!text)return;
-  const box=document.getElementById('chat-msgs');
-  const d=document.createElement('div');
-  d.className='msg user';
-  d.innerHTML='<div class="msg-auth">'+nick.replace(/</g,'&lt;')+'</div><div>'+text.replace(/</g,'&lt;')+'</div>';
-  box.appendChild(d);
-  box.scrollTop=box.scrollHeight;
-  inp.value='';
+function saveUser(name,email){
+  localStorage.setItem('ori_user',JSON.stringify({name,email}));
+  checkUser();
 }
-</script>
-</body>
-</html>
+function emailLogin(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  if(!name||!email){alert('Please enter your nickname and email');return;}
+  saveUser(name,email);
+}
+function googleLogin(){
+  const email=prompt('Enter your Google Gmail address:');
+  if(!email)return;
+  const name=email.split('@')[0];
+  saveUser(name,email);
+}
+function logout(){
+  localStorage.removeItem('ori_user');
+  checkUser();
+}
+function checkUser(){
+  const raw=localStorage.getItem('ori_user');
+  if(raw){
+    const u=JSON.parse(raw);
+    document.getElementById('auth-form-box').style.display='none';
+    document.getElementById('profile-box').style.display='block';
+Используйте код с осторожностью.
+document.getElementById('user-display').textContent=u.name;
+document.getElementById('user-email-display').textContent=u.email;
+document.getElementById('nick').value=u.name;
+document.getElementById('btn-auth').textContent=u.name;
+}else{
+document.getElementById('auth-form-box').style.display='block';
+document.getElementById('profile-box').style.display='none';
+document.getElementById('btn-auth').textContent='Account';
+}
+}
+function sendMsg(){
+const nick=document.getElementById('nick').value.trim()||'Guest';
+const inp=document.getElementById('txt');
+const text=inp.value.trim();
+if(!text)return;
+const box=document.getElementById('chat-msgs');
+const d=document.createElement('div');
+d.className='msg user';
+d.innerHTML=''+nick.replace(/</g,'<')+''+text.replace(/</g,'<')+'';
+box.appendChild(d);
+box.scrollTop=box.scrollHeight;
+inp.value='';
+}
+checkUser();
